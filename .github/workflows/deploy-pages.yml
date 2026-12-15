@@ -1,5 +1,5 @@
 # Builds the site and publishes it to GitHub Pages on every push to main.
-# Address: https://harbor-k.github.io/Harbor_Portfolio_KO/
+# Address: https://harbor-k.github.io/jihyun_portfolio/
 name: Deploy to GitHub Pages
 
 on:
