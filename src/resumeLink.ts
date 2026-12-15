@@ -1,13 +1,11 @@
 // Harbor's CV. The header's Resume button and the footer's 이력서 link both read this, so a new CV only needs the PDF
 // address put back here.
-// Dec 15, 2026 (Harbor: "레주메 파일 바꿀 거니까 일단 텅 비게, 아예 파일 없이"): no file for now. RESUME_URL is empty, so the
-// buttons stay on the page but download nothing. To turn it back on, set RESUME_URL to the new PDF's address, e.g.
-// 'https://raw.githubusercontent.com/Harbor-K/harbor-pf/main/assets/resume/<file>.pdf' (the previous one was
-// assets/resume/Harbor_Kim_Resume.pdf).
+// Dec 15, 2026 (Harbor: "레주메 클릭하면 PDF 바로 다운받을 수 있게, 김지현 - 이력서"): the Korean one-page resume, exported
+// from the Google Doc tab 'Copy of 한국어_인바디' and kept in harbor-pf/assets/resume/. It downloads as RESUME_FILE.
 // When there is a file: the click fetches it and saves it as RESUME_FILE; if that fails it falls back to the file's own
-// address. Cmd/Ctrl/Shift-click keeps the browser's own behaviour.
-export const RESUME_URL = ''
-export const RESUME_FILE = 'Harbor_Kim_Resume.pdf'
+// address. Cmd/Ctrl/Shift-click keeps the browser's own behaviour. Empty RESUME_URL = buttons do nothing.
+export const RESUME_URL = 'https://raw.githubusercontent.com/Harbor-K/harbor-pf/main/assets/resume/Jihyun_Kim_Resume_KO.pdf'
+export const RESUME_FILE = '김지현 - 이력서.pdf'
 
 type ClickLike = { preventDefault(): void; metaKey?: boolean; ctrlKey?: boolean; shiftKey?: boolean; altKey?: boolean }
 
