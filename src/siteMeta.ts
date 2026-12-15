@@ -57,6 +57,13 @@ const PUBLISHED = ' Published Nov 20, 2026, 11:05 PM KST (UTC+9) '
 
 const LIVE_HOSTS = ['harborkim.com', 'www.harborkim.com']
 const CLARITY_ID = 'zfm0kxnquy'
+// Korean site (Dec 16, 2026): https://harbor-k.github.io/jihyun_portfolio/ is tracked in its own Clarity project
+// "지현 포트폴리오" (ztlyi1d44u), so Korean visits don't mix into the English harborkim.com data.
+// Only Clarity runs there — GTM-599XN2L8 and G-153F3E0DL2 belong to harborkim.com and stay off on this site.
+const KO_HOST = 'harbor-k.github.io'
+const KO_PATH = '/jihyun_portfolio'
+const KO_CLARITY_ID = 'ztlyi1d44u'
+const isKoLive = () => location.hostname === KO_HOST && location.pathname.startsWith(KO_PATH)
 const GTM_ID = 'GTM-599XN2L8'
 const GA4_ID = 'G-153F3E0DL2'
 
@@ -114,10 +121,10 @@ function afterLoad(fn: () => void) {
 }
 
 /** Clarity's own snippet (queue first, then the loader), with the loader added after the page has loaded */
-function loadClarity() {
+function loadClarity(id: string = CLARITY_ID) {
   const w = window as Window & Record<string, any>
   w.clarity = w.clarity || (function (...args: unknown[]) { (w.clarity!.q = w.clarity!.q || []).push(args) } as ClarityFn)
-  afterLoad(() => addScript('https://www.clarity.ms/tag/' + CLARITY_ID))
+  afterLoad(() => addScript('https://www.clarity.ms/tag/' + id))
 }
 
 /** the shared dataLayer + gtag() (Google's standard definition), used by both GTM and GA4 */
@@ -180,6 +187,9 @@ if (typeof window !== 'undefined' && !window.__hbMeta) {
     loadGTM()
     loadGA4()
     loadClarity()
+    tagPages()
+  } else if (isKoLive()) {
+    loadClarity(KO_CLARITY_ID)
     tagPages()
   }
 }

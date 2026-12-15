@@ -23,7 +23,7 @@ import { useScreenInit } from "./useScreenInit.js";
 // Browser tab (v83): Harbor-mark icon, a title per page, and "Still here?" while the tab is in the background (tabMeta.ts).
 // Browser-tab icon (v120): the filled H favicon, black in light mode and inverted in dark mode (favicon.ts).
 // Site meta (v22, Nov 18): the "Made in South Korea" / "Published … KST" comments at the top of the page and Microsoft
-// Clarity tracking on harborkim.com only (siteMeta.ts).
+// Clarity tracking on harborkim.com and the Korean GitHub Pages site (siteMeta.ts).
 // 한국어 버전 (Nov 25): i18n.ts sets Pretendard and swaps the English copy for the Korean in ko/*.ts.
 // Any other hash (#projects, #contact…) is a section of the main page. An old "#/projects" link lands on Selected work.
 // Opening a page always jumps to its top instantly (not the site's smooth scroll), so a case study's full-screen intro
