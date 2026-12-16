@@ -60,9 +60,9 @@ const CLARITY_ID = 'zfm0kxnquy'
 // Korean site (Dec 16, 2026): https://harbor-k.github.io/jihyun_portfolio/ is tracked in its own Clarity project
 // "지현 포트폴리오" (ztlyi1d44u), so Korean visits don't mix into the English harborkim.com data.
 // Only Clarity runs there — GTM-599XN2L8 and G-153F3E0DL2 belong to harborkim.com and stay off on this site.
+// Clarity itself loads from the code in index.html's <head> (Clarity's own snippet, Dec 16); here we only add the page tags.
 const KO_HOST = 'harbor-k.github.io'
 const KO_PATH = '/jihyun_portfolio'
-const KO_CLARITY_ID = 'ztlyi1d44u'
 const isKoLive = () => location.hostname === KO_HOST && location.pathname.startsWith(KO_PATH)
 const GTM_ID = 'GTM-599XN2L8'
 const GA4_ID = 'G-153F3E0DL2'
@@ -189,8 +189,7 @@ if (typeof window !== 'undefined' && !window.__hbMeta) {
     loadClarity()
     tagPages()
   } else if (isKoLive()) {
-    loadClarity(KO_CLARITY_ID)
-    tagPages()
+    tagPages() // Clarity is already loaded by index.html's <head>; this only adds the 'page' tag
   }
 }
 
